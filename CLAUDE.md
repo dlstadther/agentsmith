@@ -8,6 +8,9 @@ A Claude Code **marketplace** hosting multiple independently-installable plugins
   - `agentsmith-refinement:critique-plan` cynically reviews a markdown plan or spec for gaps (unstated assumptions, vague success criteria, unhandled edge cases, silent dependencies, scope ambiguity, contradictions), resolving what it can from the codebase and asking the user for the rest.
   - `agentsmith-refinement:to-beads` converts a markdown plan, spec, or design doc into Beads issues (epic + tasks + deps + gap review). Requires `bd` (Beads CLI), installed and initialized.
   - Both auto-activated by context.
+- **`agentsmith-code-reviewer`** — PR/diff review skills:
+  - `agentsmith-code-reviewer:dillon-reviewer` reviews in Dillon's voice; only when asked for by name.
+  - `agentsmith-code-reviewer:oss-review` reviews an outside open-source contribution: a read-only Opus security gate first (stops and recommends closing if malicious), then six parallel Sonnet reviews (alignment, problem/solution, test effectiveness, compatibility, docs, maintainability/extensibility/testability). Only the problem/solution and test-effectiveness reviews may run code, after the gate passes and in an isolated scratch worktree with no secrets. The user triages a prioritized list and can approve trivial fixes (typos, lockfile regeneration) that a Sonnet subagent pushes to the PR branch; then one review is posted with a single verdict and an AI-review banner noting the human in the loop.
 
 Skills are auto-activated by Claude based on context. Each plugin installs independently — installing one does not pull in the other.
 

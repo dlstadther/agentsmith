@@ -15,7 +15,7 @@
     {
       "name": "agentsmith-code-reviewer",
       "source": "./plugins/code-reviewer",
-      "description": "Review a diff or PR using a selectable reviewer persona/style."
+      "description": "Review a diff or PR using a selectable reviewer persona/style, or run a security-first review of an outside open-source contribution."
     },
     {
       "name": "agentsmith-project-eval",

@@ -1,7 +1,7 @@
 {
   "name": "agentsmith-code-reviewer",
   "version": "2.3.0",
-  "description": "Review a diff or PR using a selectable reviewer persona/style.",
+  "description": "Review a diff or PR using a selectable reviewer persona/style, or run a security-first review of an outside open-source contribution.",
   "author": {
     "name": "dlstadther"
   }
