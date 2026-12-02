@@ -1,3 +1,10 @@
+# [2.4.0](https://github.com/dlstadther/agentsmith/compare/v2.3.0...v2.4.0) (2026-12-02)
+
+
+### Features
+
+* **code-reviewer:** add oss-review skill for outside contributions ([#8](https://github.com/dlstadther/agentsmith/issues/8)) ([d7c41f4](https://github.com/dlstadther/agentsmith/commit/d7c41f45cb00f4eceac3a311a0642e009d7ecb0c))
+
 # [2.3.0](https://github.com/dlstadther/agentsmith/compare/v2.2.1...v2.3.0) (2026-10-02)
 
 
