@@ -2,6 +2,7 @@
   "name": "agentsmith-refinement",
   "version": "2.4.0",
   "description": "Harden a plan or spec with a cynical gap review, then convert it into Beads issues (epic + tasks + deps + gap review).",
+  "icon": "./icon.png",
   "author": {
     "name": "dlstadther"
   }

@@ -1,5 +1,7 @@
 # agentsmith
 
+<img src="assets/agentsmith-icon.svg" alt="agentsmith icon: a hammer striking an anvil with sparks" width="128">
+
 A Claude Code marketplace of skills that put the human in command of their agents. Each plugin below installs independently.
 
 ## Prerequisites
