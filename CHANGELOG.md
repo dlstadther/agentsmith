@@ -1,3 +1,10 @@
+# [2.5.0](https://github.com/dlstadther/agentsmith/compare/v2.4.0...v2.5.0) (2026-12-03)
+
+
+### Features
+
+* **icons:** add agentsmith icon and per-plugin icons ([#9](https://github.com/dlstadther/agentsmith/issues/9)) ([b541e8a](https://github.com/dlstadther/agentsmith/commit/b541e8a1cf5847f1dba6494466c9870e980d0399))
+
 # [2.4.0](https://github.com/dlstadther/agentsmith/compare/v2.3.0...v2.4.0) (2026-12-02)
 
 
