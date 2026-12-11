@@ -77,11 +77,27 @@ If the file is not committed, use `git hash-object <path>` and note that there i
 file to `$WORK`. All subagents read that copy. A document has no base, no worktree, and nothing that
 runs.
 
-Then read the context on the base branch (the default branch for a document). This includes README,
-CLAUDE.md or AGENTS.md, ADRs,
-architecture docs, CODEOWNERS, CI and deploy configuration, and linked issues. For each changed public
-interface, find its callers and consumers. Interfaces include APIs, schemas, events, configuration
-keys, and CLI flags. Search this repo, and other repos that the docs name.
+### Context brief
+
+A review of the diff alone gives wrong findings in two ways. Code can look wrong in the diff but follow
+a pattern that the repo already set. Code can look right in the diff but break a contract, a caller,
+or a design decision that is not in the diff. Write `$WORK/context.md` on the base branch (the default
+branch for a document) before the gate returns. Keep it to what the change touches:
+
+- Design: the parts of README, CLAUDE.md or AGENTS.md, ADRs, and architecture docs that cover the
+  changed areas. Record the decisions and conventions that apply.
+- Interfaces: each public interface that the change adds, changes, or uses. Interfaces include APIs,
+  schemas, events, configuration keys, and CLI flags. Record its current contract and its callers and
+  consumers in this repo.
+- Related systems: other repos, services, or teams that the docs, CODEOWNERS, or the interfaces name as
+  producers or consumers of the changed parts. Record who they are and which contract connects them.
+  Read another repo only to make sure that a named contract exists. Do not explore it further.
+- Conventions: how nearby code already handles the same concern, for example errors, logging, tests,
+  and configuration.
+- Intent: linked issues and tickets.
+
+Stop at one step from the change: the changed code, its direct callers and consumers, and the docs
+that govern them. Do not map the whole system. Note in `context.md` what you did not check.
 
 Changed files that are missing from the diff text (binary, too large) go to the gate as unreviewed.
 
@@ -91,8 +107,11 @@ Run the gate in `safety-gate.md`. Start nothing else until it returns.
 
 ## Step 3: Outcome reviews (parallel)
 
-Start six subagents at the same time. Give each one the trust rules, the Step 1 files, `$HEAD_SHA`,
-the input type (code or document), and its intent. Each subagent starts its reply with an `outcome`
+Start six subagents at the same time. Give each one the trust rules, the Step 1 files, `context.md`,
+`$HEAD_SHA`, the input type (code or document), and its intent. Each subagent reviews the change against
+`context.md`. A subagent can read more of the repo to make sure that a finding is true. Before it
+reports a finding, it makes sure that the repo does not already accept the pattern. It also reports
+conflicts with the context that the diff does not show. Each subagent starts its reply with an `outcome`
 line: what will be different, and for whom, after this ships. Use the finding format in
 `review-output.md`, with one more field on each finding: `impact`, who or what it affects, in a few
 words. No subagent posts or pushes.
