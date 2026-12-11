@@ -40,7 +40,10 @@ not renaming directories (see CLAUDE.md's "Plugin Structure" section for why).
 2. `CLAUDE.md` — update that plugin's bullet in "What This Repo Is" to mention the new skill.
 3. If the new skill changes what the plugin as a whole does, update its `description` in both
    `plugin.json` and `marketplace.json`, and the README table row.
-4. No `.releaserc.json` or `marketplace.json` structural change needed — the plugin already has an
+4. Content that several skills in one plugin share goes in `plugins/<dir-name>/shared/`. Link it from each
+   SKILL.md as `${CLAUDE_PLUGIN_ROOT}/shared/<file>.md`. Files outside the plugin directory are not
+   installed.
+5. No `.releaserc.json` or `marketplace.json` structural change needed — the plugin already has an
    entry there.
 
 ## Verify before committing
