@@ -34,11 +34,7 @@ A bare number means the current directory's repo. No PR reference: ask for one.
 
 ## Requirements
 
-- `git`, and `gh` authenticated with either a user token or a GitHub App token
-  (for example, a Claude cloud worker). Use only `gh api` REST calls. Do not use
-  GraphQL, `gh pr`, or `gh auth status`. Check access with
-  `gh api repos/$OWNER/$REPO -q .full_name`.
-- Subagents with a selectable model (Opus and Sonnet).
+- See "Requirements and Errors" in `safety-gate.md`.
 - The project's toolchain, to run its tests. Prefer a container or sandbox.
 
 ## Trust Rules
@@ -62,12 +58,9 @@ gh api -X GET search/issues -f q="repo:$OWNER/$REPO author:$AUTHOR is:pr" > auth
 
 From `pr.json`: `$AUTHOR` = `.user.login`, `$HEAD_SHA` = `.head.sha`, `$BASE_REF` =
 `.base.ref`. Run `git fetch origin "$BASE_REF" "pull/$PR/head"`. Then `$BASE_SHA` is
-`git merge-base origin/$BASE_REF $HEAD_SHA`. Also read linked issues (`Fixes #123`) and the project's goal docs on the
-base branch: README, CONTRIBUTING, GOVERNANCE, ROADMAP, CLAUDE.md/AGENTS.md, design
+`git merge-base origin/$BASE_REF $HEAD_SHA`. Also read linked issues (`Fixes #123`) and the
+project's goal docs on the base branch: README, CONTRIBUTING, GOVERNANCE, ROADMAP, CLAUDE.md/AGENTS.md, design
 docs.
-
-Compare the files in `files-*.json` with `pr.diff`. Every file missing from the diff
-text (binary, too large) goes to the gate as unreviewed.
 
 ## Step 2: Security gate (Opus, read-only)
 
@@ -77,8 +70,7 @@ Run the gate from `safety-gate.md`. Add these items to its prompt:
 >   proof alone.
 
 After `MALICIOUS`, also suggest reporting the account to GitHub. Post a closing comment only if the
-user asks, without quoting the payload. After `SUSPICIOUS`, concerns stay blocking unless the user
-dismisses them.
+user asks, without quoting the payload.
 
 ## Step 3: Review intents (Sonnet, in parallel)
 
@@ -190,13 +182,11 @@ worktrees.
 
 ## Errors
 
+"Requirements and Errors" in `safety-gate.md` applies. In addition:
+
 | Condition | Behavior |
 |---|---|
 | No PR reference | Ask. |
-| `gh api` cannot read the repo | Stop; ask the user to authenticate `gh` or grant the GitHub App access. |
-| PR closed or merged | Ask whether to continue. |
-| Chosen model unavailable | Tell the user and ask. Never run the gate on a weaker model silently. |
-| Subagent fails | Rerun once, then report the gap. |
 | Tests or reproduction cannot run | Report as unverified. |
 | Cannot push to PR branch | Offer trivial fixes as suggestions or comments. |
 | Head moved, not by us | Stop; rerun from Step 1. |
