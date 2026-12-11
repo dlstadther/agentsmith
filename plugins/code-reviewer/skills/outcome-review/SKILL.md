@@ -77,6 +77,16 @@ If the file is not committed, use `git hash-object <path>` and note that there i
 file to `$WORK`. All subagents read that copy. A document has no base, no worktree, and nothing that
 runs.
 
+### Change type
+
+Set the change type from the changed files, not from the input form. A PR or a branch can be docs
+only.
+
+- Code: changes to code, configuration, schemas, build, or CI.
+- Docs: changes only to documentation, agent context files, ADRs, or code comments. A diff that changes
+  only comments in a code file is docs.
+- Mixed: both.
+
 ### Context brief
 
 A review of the diff alone gives wrong findings in two ways. Code can look wrong in the diff but follow
@@ -96,8 +106,20 @@ branch for a document) before the gate returns. Keep it to what the change touch
   and configuration.
 - Intent: linked issues and tickets.
 
-Stop at one step from the change: the changed code, its direct callers and consumers, and the docs
-that govern them. Do not map the whole system. Note in `context.md` what you did not check.
+For docs changes, the brief covers these items instead of interfaces and code conventions:
+
+- Subject: the code, configuration, or behavior that the docs describe, as it is now. Reviewers use it
+  to make sure that each claim is true.
+- Neighbors: other docs on the same topic. Look for duplicates and conflicts. For an ADR, record the
+  earlier ADRs that it extends or replaces, and their status.
+- Audience: humans, agents, or both. A change to an agent context file changes how agents behave.
+  Review it as a behavior change.
+- Conventions: where this kind of doc lives in the repo, and its structure and style.
+
+For a mixed change, the brief covers both lists.
+
+Stop at one step from the change: the changed code or docs, their direct callers, consumers, or
+subjects, and the docs that govern them. Do not map the whole system. Note in `context.md` what you did not check.
 
 Changed files that are missing from the diff text (binary, too large) go to the gate as unreviewed.
 
@@ -108,13 +130,26 @@ Run the gate in `safety-gate.md`. Start nothing else until it returns.
 ## Step 3: Outcome reviews (parallel)
 
 Start six subagents at the same time. Give each one the trust rules, the Step 1 files, `context.md`,
-`$HEAD_SHA`, the input type (code or document), and its intent. Each subagent reviews the change against
+`$HEAD_SHA`, the change type, and its intent. Each subagent reviews the change against
 `context.md`. A subagent can read more of the repo to make sure that a finding is true. Before it
 reports a finding, it makes sure that the repo does not already accept the pattern. It also reports
 conflicts with the context that the diff does not show. Each subagent starts its reply with an `outcome`
 line: what will be different, and for whom, after this ships. Use the finding format in
 `review-output.md`, with one more field on each finding: `impact`, who or what it affects, in a few
 words. No subagent posts or pushes.
+
+For a docs change, each intent reads the docs as the change:
+
+- Intent and outcome: do the docs say what they mean to say, correctly, for their audience?
+- Production impact: do the docs tell people or agents to do something that touches running systems?
+- Operations impact: runbooks, on-call notes, deploy steps, and alert docs.
+- Architecture and boundaries: does an ADR or design doc fit, extend, or replace recorded decisions?
+  Are its ownership claims correct?
+- Test effectiveness: see the docs rule in `test-effectiveness.md`.
+- Backwards compatibility: do the docs remove or change a documented promise, a documented contract,
+  or a link or anchor that others use?
+
+A subagent with nothing in scope returns an empty finding list and one line that says why.
 
 **Intent and outcome** (`sonnet`, read-only). What problem does the change claim to solve? Does it fix
 the cause or only a symptom? Look for work that the description claims but the change does not do.

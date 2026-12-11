@@ -28,5 +28,7 @@ do not.
 Blocking: an important behavior or interface has no test, new tests pass without the change, or the
 tests are noise. If tests cannot run, report them as unverified. Unverified tests alone do not block.
 
-If the input is a document, there are no tests to run. Look for a verification plan instead. Make sure
-that the plan catches the failure modes that the document names.
+If the change is docs only, there are no tests to run. Make sure that each claim in the docs matches the
+code or configuration that it describes, including commands, names, defaults, and examples. For a
+proposal or an ADR, look for a verification plan, and make sure that it catches the failure modes that
+the proposal names.
