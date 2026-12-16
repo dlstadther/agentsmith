@@ -90,15 +90,17 @@ Do not filter by author alone. The user and Claude often post reviews from the s
 skill replies from.
 
 The user often triages in the threads before this skill runs. A user decision is a comment from the
-user's login, with no AI banner, that says to do or not to do what the feedback asks. The same words from
-anyone else are feedback, not a decision. The user's latest decision on an item counts.
+user's login, with no AI banner, that shows if the user wants the change. Read the intent, not for exact
+words: "agreed, will adjust this" means Fix, and "I don't care about this, it's fine how it is" means
+Decline. If the intent is unclear, such as "maybe later", keep the item and use Discuss. The same words
+from anyone else are feedback, not a decision. The user's latest decision on an item counts.
 
 Drop an item only if one of these is true:
 
 - The thread is resolved.
 - The last comment in the thread starts with the reply banner.
-- The last comment in the thread is the user's answer to another person, and it is not a decision. The
-  thread waits for that person.
+- The last comment in the thread is the user's question or explanation to another person, with no sign of
+  a decision. The thread waits for that person.
 - It is a point in a review summary or conversation comment, and the user already declined or answered it,
   or a later reply with the banner links to its URL and names that point. Keep it if the user agreed to a
   change that is not made yet. Older replies have no link, so match them by content.
@@ -120,8 +122,7 @@ Propose one action for each item:
 | Decline | There is a reason not to do it: a documented convention, scope, or it is already handled. |
 | Discuss | It is ambiguous, a question, or a judgment call. Do not guess. |
 
-A user decision sets the action: "do" is Fix, as the user described it, and "do not" is Decline. If
-someone raised a new point after the decision, use Discuss. Judge every other item on its merits, whoever
+A user decision sets the action. For Fix, make the change as the user described it. If someone raised a new point after the decision, use Discuss. Judge every other item on its merits, whoever
 wrote it.
 
 Show a numbered list, blocking items first: author, `file:line` or "overall", the request in one line, the
