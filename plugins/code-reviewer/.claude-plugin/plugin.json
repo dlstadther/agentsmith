@@ -1,6 +1,6 @@
 {
   "name": "agentsmith-code-reviewer",
-  "version": "2.5.0",
+  "version": "2.6.0",
   "description": "Review a PR, branch, or design doc: a persona review, a security-first review of an outside open-source contribution, or an outcome review of production, operations, boundary, test, and compatibility impact.",
   "icon": "./icon.png",
   "author": {

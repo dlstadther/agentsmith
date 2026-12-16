@@ -1,3 +1,10 @@
+# [2.6.0](https://github.com/dlstadther/agentsmith/compare/v2.5.0...v2.6.0) (2026-12-16)
+
+
+### Features
+
+* **code-reviewer:** add outcome-review skill and shared review parts ([#10](https://github.com/dlstadther/agentsmith/issues/10)) ([3390203](https://github.com/dlstadther/agentsmith/commit/3390203b67100c2bb7f20c888c7121fa6bf741df))
+
 # [2.5.0](https://github.com/dlstadther/agentsmith/compare/v2.4.0...v2.5.0) (2026-12-03)
 
 
