@@ -1,3 +1,16 @@
+# [3.0.0](https://github.com/dlstadther/agentsmith/compare/v2.6.0...v3.0.0) (2026-12-16)
+
+
+* feat(code-reviewer)!: move address-pr-comments into the code-reviewer plugin ([#11](https://github.com/dlstadther/agentsmith/issues/11)) ([625d560](https://github.com/dlstadther/agentsmith/commit/625d560830e82a9e9f599f65dea46cca0e6be982))
+
+
+### BREAKING CHANGES
+
+* the agentsmith-pr-comments plugin is gone. The skill is now
+agentsmith-code-reviewer:address-pr-comments. The marketplace renames map
+moves existing installs. If the skill is missing after an update, run
+/plugin install agentsmith-code-reviewer@dlstadther-agentsmith.
+
 # [2.6.0](https://github.com/dlstadther/agentsmith/compare/v2.5.0...v2.6.0) (2026-12-16)
 
 
