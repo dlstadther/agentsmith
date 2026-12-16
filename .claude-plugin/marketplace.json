@@ -8,19 +8,17 @@
       "description": "Harden a plan or spec with a cynical gap review, then convert it into Beads issues (epic + tasks + deps + gap review)."
     },
     {
-      "name": "agentsmith-pr-comments",
-      "source": "./plugins/pr-comments",
-      "description": "Address open PR review comments on the current branch's pull request — fix what's actionable, verify, push, resync the PR, and reply to reviewers."
-    },
-    {
       "name": "agentsmith-code-reviewer",
       "source": "./plugins/code-reviewer",
-      "description": "Review a PR, branch, or design doc: a persona review, a security-first review of an outside open-source contribution, or an outcome review of production, operations, boundary, test, and compatibility impact."
+      "description": "Review a PR, branch, or design doc (persona, open-source contribution, or outcome review), then address the review feedback on your own PR: pick what to fix, verify, push, and reply."
     },
     {
       "name": "agentsmith-project-eval",
       "source": "./plugins/project-eval",
       "description": "Evaluate whether a project (local path or git repo) is safe to install or use."
     }
-  ]
+  ],
+  "renames": {
+    "agentsmith-pr-comments": "agentsmith-code-reviewer"
+  }
 }
