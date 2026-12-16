@@ -1,6 +1,6 @@
 # Review Output
 
-Shared by the review skills in this plugin: the banner, the finding format, triage, and posting.
+Shared by the skills in this plugin: the banners, the finding format, triage, and posting.
 
 ## Banner
 
@@ -11,6 +11,15 @@ A findings file written to disk also starts with it. Commit messages do not get 
 > [!NOTE]
 > 🤖 AI review (via **{Model}**), not written by a human. A human chose the review focus, triaged the
 > findings, and made the final call.
+```
+
+A reply to review feedback uses this banner instead. `address-pr-comments` uses it to tell its own replies
+from reviews that come from the same account. Older replies start with `🤖 Automated comment by`. Treat
+them the same way.
+
+```
+> [!NOTE]
+> 🤖 AI reply (via **{Model}**), not written by a human. A human chose which feedback to act on.
 ```
 
 `{Model}` is the display name of the current model.

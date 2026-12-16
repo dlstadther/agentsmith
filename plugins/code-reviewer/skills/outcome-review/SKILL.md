@@ -52,7 +52,7 @@ gh api repos/$OWNER/$REPO/pulls/$PR > pr.json
 gh api repos/$OWNER/$REPO/pulls/$PR -H "Accept: application/vnd.github.diff" > pr.diff
 gh api "repos/$OWNER/$REPO/pulls/$PR/files?per_page=100&page=1" > files-1.json   # repeat until empty
 gh api "repos/$OWNER/$REPO/pulls/$PR/commits?per_page=100" > commits.json
-gh api repos/$OWNER/$REPO/issues/$PR/comments > discussion.json
+gh api "repos/$OWNER/$REPO/issues/$PR/comments?per_page=100&page=1" > discussion-1.json           # repeat until empty
 gh api "repos/$OWNER/$REPO/pulls/$PR/comments?per_page=100&page=1" > review-comments-1.json  # repeat until empty
 gh api "repos/$OWNER/$REPO/pulls/$PR/reviews?per_page=100&page=1" > reviews-1.json                 # repeat until empty
 ```
@@ -194,8 +194,8 @@ Follow "Triage" in `review-output.md`. Show the outcome summary first.
 
 - PR: follow "Post to GitHub" in `review-output.md`. The body starts with the banner, then the line
   `<!-- outcome-review -->`, then the verdict and the outcome summary.
-- Branch or document: write the kept findings and the line `reviewed_sha: $HEAD_SHA` to `$RECORD`. Show
-  the path.
+- Branch or document: write the kept findings and the line `reviewed_sha: $HEAD_SHA` to `$RECORD`. Keep
+  earlier findings and their results in the file. Show the path.
 
 ## Own Changes
 
@@ -203,19 +203,20 @@ The change belongs to the user if the PR author is `gh api user -q .login`, or i
 `git config user.email`. If you are not sure, ask.
 
 For the user's own change, the triage step also asks: post the findings, fix them, or both? If both,
-post first, then fix. The user chooses for each finding to fix it, reply to it, or skip it. Before a
-fix, make sure that the change's branch is checked out in the user's working copy and that the working
-copy is clean. Commit each fix. Run tests for the fixes in a `$WORK` worktree, never in the working
-copy. Your own fix commits need no new gate. For a PR, push after the user says yes. Never force-push. If
-`agentsmith-pr-comments:address-pr-comments` is installed, use it for findings that are already posted.
+post first. To fix, read `${CLAUDE_PLUGIN_ROOT}/skills/address-pr-comments/SKILL.md` and follow it. For
+findings that are not posted, use its local findings source, and give it `$RECORD` if there is one. In
+this triage, also show its Step 3 action and planned fix for each finding, and say that a yes covers the
+fixes, the push, and the replies. Then do not ask again about these findings. The fix commits need no new
+gate. If the user said that code cannot run, skip the checks and report the fixes as unverified. If the
+input is an uncommitted document, ask the user to commit it first.
 
 ## Re-review
 
 The user can ask for a new review of the same change after new commits.
 
 1. Find the earlier findings. For a PR, look in the review and comment lists for bodies with
-   `<!-- outcome-review -->`, and read their reply threads. For a branch or document, read `$RECORD`.
-   If there are no earlier findings, do a full review.
+   `<!-- outcome-review -->`, and read their reply threads and the conversation comments that link to
+   them with `Re:`. For a branch or document, read `$RECORD`. If there are no earlier findings, do a full review.
 2. Set `$OLD_SHA` to the last reviewed sha: the `commit_id` of the last outcome review, or the
    `reviewed_sha` line.
 3. Run the gate on the full new head.
@@ -223,7 +224,8 @@ The user can ask for a new review of the same change after new commits.
    `git merge-base --is-ancestor $OLD_SHA $HEAD_SHA` fails (force-push or rebase),
    or if `git rev-list --merges $OLD_SHA..$HEAD_SHA` is not empty (base merged in). Otherwise, review
    only `git diff $OLD_SHA $HEAD_SHA`, with the full change as context.
-5. Mark each earlier finding as resolved, still open, or no longer relevant. Use the author's replies.
+5. Mark each earlier finding as resolved, still open, or no longer relevant. Use the author's
+   replies, and the results in `$RECORD`.
 6. Triage as usual. For a PR, post one new review that lists resolved and open findings. Reply on each
    open thread only if the user asks.
 
