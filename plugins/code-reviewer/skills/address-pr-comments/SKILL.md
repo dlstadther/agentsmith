@@ -122,8 +122,8 @@ Propose one action for each item:
 | Decline | There is a reason not to do it: a documented convention, scope, or it is already handled. |
 | Discuss | It is ambiguous, a question, or a judgment call. Do not guess. |
 
-A user decision sets the action. For Fix, make the change as the user described it. If someone raised a new point after the decision, use Discuss. Judge every other item on its merits, whoever
-wrote it.
+A user decision sets the action. For Fix, make the change as the user described it. If someone raised a
+new point after the decision, use Discuss. Judge every other item on its merits, whoever wrote it.
 
 Show a numbered list, blocking items first: author, `file:line` or "overall", the request in one line, the
 proposed action, and the planned fix or the draft reply. Then wait. The user can change an action, reword
