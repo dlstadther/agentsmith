@@ -1,3 +1,10 @@
+# [3.2.0](https://github.com/dlstadther/agentsmith/compare/v3.1.0...v3.2.0) (2026-12-18)
+
+
+### Features
+
+* **code-reviewer:** shrink AI banners to one collapsed line ([#13](https://github.com/dlstadther/agentsmith/issues/13)) ([215a86c](https://github.com/dlstadther/agentsmith/commit/215a86cde75b282ffe584446fed0d2acd9314ec3))
+
 # [3.1.0](https://github.com/dlstadther/agentsmith/compare/v3.0.0...v3.1.0) (2026-12-18)
 
 
