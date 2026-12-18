@@ -1,3 +1,10 @@
+# [3.1.0](https://github.com/dlstadther/agentsmith/compare/v3.0.0...v3.1.0) (2026-12-18)
+
+
+### Features
+
+* **code-reviewer:** add design-review skill for draft direction feedback ([#12](https://github.com/dlstadther/agentsmith/issues/12)) ([8402a51](https://github.com/dlstadther/agentsmith/commit/8402a514780f1d34e769099d63e66ba9e8cf1d33))
+
 # [3.0.0](https://github.com/dlstadther/agentsmith/compare/v2.6.0...v3.0.0) (2026-12-16)
 
 
