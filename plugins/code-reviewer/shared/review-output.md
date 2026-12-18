@@ -8,21 +8,24 @@ Every posted comment starts with this banner. This includes the review body and 
 A findings file written to disk also starts with it. Commit messages do not get the banner.
 
 ```
-> [!NOTE]
-> 🤖 AI review (via **{Model}**), not written by a human. A human chose the review focus, triaged the
-> findings, and made the final call.
+<details><summary>🤖 Drafted by AI ({Model}) · a human picked the focus and the findings</summary>
+Not written by a human. A human chose the review focus, triaged the findings, and made the final call.
+</details>
 ```
 
 A reply to review feedback uses this banner instead. `address-pr-comments` uses it to tell its own replies
-from reviews that come from the same account. Older replies start with `🤖 Automated comment by`. Treat
-them the same way.
+from reviews that come from the same account. Older replies start with `> [!NOTE]` and then
+`🤖 AI reply` or `🤖 Automated comment by`. Treat them the same way.
 
 ```
-> [!NOTE]
-> 🤖 AI reply (via **{Model}**), not written by a human. A human chose which feedback to act on.
+<details><summary>🤖 AI-written ({Model}) reply, human-directed</summary>
+Not written by a human. A human chose which feedback to act on.
+</details>
 ```
 
-`{Model}` is the display name of the current model.
+`{Model}` is the display name of the current model. The banner is one collapsed line, so that PRs with many
+comments stay short. Put a blank line after `</details>`, or GitHub does not render the Markdown that
+follows.
 
 ## Finding Format
 

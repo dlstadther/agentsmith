@@ -162,8 +162,9 @@ inline or as a review body — must open with a banner identifying it as an AI r
 under the Dillon persona, not a real human reviewer:
 
 ```
-> [!NOTE]
-> 🤖 AI review — Dillon persona (via **{Model}**), not written by a human
+<details><summary>🤖 Dillon-persona AI ({Model}), not a human</summary>
+AI review in Dillon's style. Not written by Dillon or any other human.
+</details>
 
 <rest of the comment>
 ```
