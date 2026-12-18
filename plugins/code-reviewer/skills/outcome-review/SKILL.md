@@ -1,6 +1,6 @@
 ---
 name: outcome-review
-description: Use when the user asks for an "outcome review", or asks what a PR, branch, or design document does to production, operations, system or team boundaries, tests, or backwards compatibility. Works on the user's own changes and on changes from peers or strangers. A read-only safety gate runs first, then parallel reviews, then user triage before anything is posted. For a contribution from outside the team to an open-source project, prefer oss-review.
+description: Use when the user asks for an "outcome review", or asks what a PR, branch, or design document does to production, operations, system or team boundaries, tests, or backwards compatibility. Works on the user's own changes and on changes from peers or strangers. A read-only safety gate runs first, then parallel reviews, then user triage before anything is posted. For a contribution from outside the team to an open-source project, prefer oss-review. For a draft that needs direction feedback, prefer design-review.
 ---
 
 # Outcome Review
@@ -36,6 +36,8 @@ Read the input this way:
 - Digits or a PR URL: a PR. `$OWNER/$REPO` comes from the URL or from the `origin` remote.
 - A path to an existing file: a document.
 - Anything else: a branch.
+- A draft PR, or a request for direction feedback: suggest `design-review`, which reviews the design
+  in place of the impact. Continue only if the user still wants an outcome review.
 - No input: the open PR for the current branch
   (`gh api "repos/$OWNER/$REPO/pulls?head=$OWNER:$BRANCH&state=open"`). If there is no PR, the current
   branch. If the current branch is the default branch, ask.

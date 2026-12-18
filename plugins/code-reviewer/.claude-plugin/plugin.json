@@ -1,7 +1,7 @@
 {
   "name": "agentsmith-code-reviewer",
   "version": "3.0.0",
-  "description": "Review a PR, branch, or design doc (persona, open-source contribution, or outcome review), then address the review feedback on your own PR: pick what to fix, verify, push, and reply.",
+  "description": "Review a PR, branch, or design doc (persona, open-source contribution, outcome, or design review), then address the review feedback on your own PR: pick what to fix, verify, push, and reply.",
   "icon": "./icon.png",
   "author": {
     "name": "dlstadther"

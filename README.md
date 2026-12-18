@@ -16,7 +16,7 @@ A Claude Code marketplace of skills that put the human in command of their agent
 | Plugin | Description |
 |---|---|
 | `agentsmith-refinement` | Harden a plan or spec with a cynical gap review, then convert it into Beads issues. |
-| `agentsmith-code-reviewer` | Review a PR, branch, or design doc (persona, open-source contribution, or outcome review), then address the review feedback on your own PR: pick what to fix, verify, push, and reply. |
+| `agentsmith-code-reviewer` | Review a PR, branch, or design doc (persona, open-source contribution, outcome, or design review), then address the review feedback on your own PR: pick what to fix, verify, push, and reply. |
 | `agentsmith-project-eval` | Evaluate whether a project is safe to install or use. |
 
 Skills are activated automatically by Claude based on context — no explicit invocation needed. See
