@@ -99,3 +99,9 @@ The release process:
 ## License
 
 MIT
+
+---
+
+<img src="assets/side-street-footer.svg" alt="" height="80">
+
+A Side Street project
