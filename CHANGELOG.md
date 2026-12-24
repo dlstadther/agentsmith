@@ -1,3 +1,10 @@
+## [3.2.1](https://github.com/dlstadther/agentsmith/compare/v3.2.0...v3.2.1) (2026-12-24)
+
+
+### Bug Fixes
+
+* **beads:** ignore bd gate lock files ([#15](https://github.com/dlstadther/agentsmith/issues/15)) ([5273dd0](https://github.com/dlstadther/agentsmith/commit/5273dd069d3fc95abe9e0a74ac07fac28eeca4fa)), closes [#14](https://github.com/dlstadther/agentsmith/issues/14)
+
 # [3.2.0](https://github.com/dlstadther/agentsmith/compare/v3.1.0...v3.2.0) (2026-12-18)
 
 
