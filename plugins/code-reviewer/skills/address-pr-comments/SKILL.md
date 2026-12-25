@@ -50,8 +50,9 @@ branch if there is no PR.
 If the caller names a PR or branch, make sure that it is checked out. If it is not, or if the working copy
 has uncommitted changes, stop and ask.
 
-Read the root `CLAUDE.md` and `AGENTS.md`, and any nested ones for the directories that the feedback
-touches. A fix that contradicts a documented convention is a bug in the fix.
+Read the root `AGENTS.md` or `CLAUDE.md`, whichever the repository has, and any nested ones for the
+directories that the feedback touches. If both exist, read both. A fix that contradicts a documented
+convention is a bug in the fix.
 
 ## Step 2: Fetch and filter
 
@@ -148,8 +149,9 @@ Group the fixes by root cause or theme, not by file or by comment. For each grou
 
 1. Make the fix.
 2. Run the ripple check, and put the follow-on changes in the same group.
-3. Run the project's own checks. Look in `CLAUDE.md`, then `package.json` scripts (`test`, `lint`,
-   `build`), then `Makefile` targets. If there are none, report the group as unverified.
+3. Run the project's own checks. Look in `AGENTS.md` or `CLAUDE.md`, whichever the repository has
+   (both, if both exist), then `package.json` scripts (`test`, `lint`, `build`), then `Makefile` targets.
+   If there are none, report the group as unverified.
 4. If a check fails because of the fix, correct the fix. If you cannot, undo the group, do not commit it,
    and report it.
 5. Commit, in the project's commit style. The default is Conventional Commits.
@@ -232,7 +234,8 @@ scope, continue, and report: `Could not resolve thread <id> — check gh auth sc
 - check results for each group, and any gaps (REST fallback, failed resolves)
 - title and description changes
 
-If the feedback showed a convention that `CLAUDE.md` or `AGENTS.md` does not record, show the exact
-addition and ask. Never write it without a yes.
+If the feedback showed a convention that the repository's `AGENTS.md` or `CLAUDE.md` does not record, show
+the exact addition and ask. Add it to the file that the repository has. Do not create the other one. Never
+write it without a yes.
 
 If the feedback came from `outcome-review`, offer a re-review of the new commits.
