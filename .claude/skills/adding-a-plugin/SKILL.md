@@ -14,7 +14,7 @@ description: Use when adding a new plugin to this marketplace, or a new skill to
   the `agentsmith-` prefix. `plugins/refinement`, not `plugins/agentsmith-refinement`.
 
 These are intentionally decoupled: changing the repo-wide prefix later means editing `name` fields,
-not renaming directories (see CLAUDE.md's "Plugin Structure" section for why).
+not renaming directories (see AGENTS.md's "Plugin Structure" section for why).
 
 ## Adding a new plugin — checklist
 
@@ -31,13 +31,13 @@ not renaming directories (see CLAUDE.md's "Plugin Structure" section for why).
 
    Missing either one means CI silently stops bumping and committing that plugin's version.
 5. `README.md` — add a row to the Plugins table.
-6. `CLAUDE.md` — add a bullet under "What This Repo Is" describing the plugin and its skill(s).
+6. `AGENTS.md` — add a bullet under "What This Repo Is" describing the plugin and its skill(s).
 7. Never hand-edit the `version` field — CI (`.releaserc.json` + `scripts/bump-version.sh`) owns it.
 
 ## Adding a new skill to an existing plugin
 
 1. `plugins/<dir-name>/skills/<new-skill-name>/SKILL.md` — the skill content.
-2. `CLAUDE.md` — update that plugin's bullet in "What This Repo Is" to mention the new skill.
+2. `AGENTS.md` — update that plugin's bullet in "What This Repo Is" to mention the new skill.
 3. If the new skill changes what the plugin as a whole does, update its `description` in both
    `plugin.json` and `marketplace.json`, and the README table row.
 4. Content that several skills in one plugin share goes in `plugins/<dir-name>/shared/`. Link it from each
