@@ -1,6 +1,6 @@
 {
   "name": "agentsmith-project-eval",
-  "version": "3.2.1",
+  "version": "3.2.2",
   "description": "Evaluate whether a project (local path or git repo) is safe to install or use.",
   "icon": "./icon.png",
   "author": {

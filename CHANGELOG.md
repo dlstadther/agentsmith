@@ -1,3 +1,10 @@
+## [3.2.2](https://github.com/dlstadther/agentsmith/compare/v3.2.1...v3.2.2) (2026-12-25)
+
+
+### Bug Fixes
+
+* **code-reviewer:** support AGENTS.md without CLAUDE.md ([#17](https://github.com/dlstadther/agentsmith/issues/17)) ([9a5df9b](https://github.com/dlstadther/agentsmith/commit/9a5df9b770cb802ac8ddcbbaaf7c59690c90abe9))
+
 ## [3.2.1](https://github.com/dlstadther/agentsmith/compare/v3.2.0...v3.2.1) (2026-12-24)
 
 
