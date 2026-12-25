@@ -54,6 +54,15 @@ One repo-wide version is applied to every plugin's `.claude-plugin/plugin.json` 
 
 **Do not edit `version` in any `plugins/*/.claude-plugin/plugin.json` manually** — CI owns that field.
 
+## Pull requests
+
+- Write the PR title as a [Conventional Commit](https://www.conventionalcommits.org), for example
+  `feat(refinement): add plan template`. The squash commit takes the PR title.
+- Write the PR description with the
+  [shared template](https://github.com/dlstadther/.github/blob/main/.github/PULL_REQUEST_TEMPLATE.md). Put text in
+  each section. Keep each section brief, but do not lose the meaning or the intent.
+- The `pr-check / format` check enforces both rules.
+
 ## Key Design Decisions
 
 **`agentsmith-refinement:to-beads` always runs a gap review** (Step 5 of the skill) before pushing. The skill comment "The gap review always finds something" is a load-bearing instruction — do not optimize it away.
