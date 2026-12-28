@@ -98,8 +98,8 @@ A document has no base, no worktree, and nothing that runs.
 ### Change type
 
 Set the change type from the changed files, not from the input form. A PR or a branch can be docs
-only. The main session counts any code file in its file list as code for the gate, whatever the digest
-says.
+only. For the gate, any code file in the file list is code. The main session decides this, not the
+collector.
 
 - Code: changes to code, configuration, schemas, build, or CI.
 - Docs: changes only to documentation, agent context files, ADRs, or code comments. A diff that changes
