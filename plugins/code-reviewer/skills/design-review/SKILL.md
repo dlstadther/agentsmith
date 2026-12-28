@@ -34,9 +34,10 @@ lasts across sessions. Branch and document reviews keep their findings there.
 design review <PR number | PR URL | branch | document path>
 ```
 
-Read the input and collect the change as in `outcome-review`, Usage and Step 1, but write to this
-skill's `$WORK`. Read `${CLAUDE_PLUGIN_ROOT}/skills/outcome-review/SKILL.md` for those steps. Set the
-change type the same way.
+Read the input and collect the change as in `outcome-review`: Usage, "Set the values", "Collect the
+change", and "Change type". Write to this skill's `$WORK`. Read
+`${CLAUDE_PLUGIN_ROOT}/skills/outcome-review/SKILL.md` for those parts. Do them in the main session. Do
+not use the collector, and do not write its context brief.
 
 ## Step 1: Collect context (read-only)
 
