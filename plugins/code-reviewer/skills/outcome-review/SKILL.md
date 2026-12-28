@@ -49,7 +49,7 @@ The main session sets the values below with small calls. Then it starts one coll
 (`sonnet`) with the trust rules, the input, and those values. The collector does "Collect the change",
 "Change type", "Context brief", and step 1 of "Re-review". It returns a digest of one page or less:
 the intent in two lines, the change type, the changed files with line counts, the earlier review state
-(`$OLD_SHA` and the open findings, or none), the paths of the saved files, and what it did not check.
+(the open findings, or none), the paths of the saved files, and what it did not check.
 
 The main session does not read the full diff, the discussion, or wide search output. It reads the digest
 and the file list, and only the lines that it needs to make sure that a finding is true. The digest is
@@ -142,16 +142,18 @@ check.
 
 Run the gate in `safety-gate.md`. Start nothing else until it returns. The gate reads every changed
 line itself, with `git diff $BASE_SHA $HEAD_SHA` and `git show $HEAD_SHA:<path>`, against the file list.
-For a document, it reads the file at `$HEAD_SHA`, or the copy if there is no commit. It gets no digest
-and no `context.md`.
+For a document, it reads the file at `$HEAD_SHA`, or the copy if there is no commit. It also reads
+`pr.json` and `commits.json` (or the saved `git log` for a branch) as data, to find a mismatch with the
+stated purpose. It gets no digest and no `context.md`.
 
 ## Step 3: Outcome reviews (parallel)
 
-Start six subagents at the same time. Give each one the trust rules, the Step 1 files, `context.md`,
-`$HEAD_SHA`, the change type, and its intent. Each subagent reviews the change against
-`context.md`. A subagent can read more of the repo to make sure that a finding is true. Before it
-reports a finding, it makes sure that the repo does not already accept the pattern. It also reports
-conflicts with the context that the diff does not show. Each subagent writes its full report to `$WORK/reports/<intent>.md`. It returns only the path, its
+Run `rm -rf "$WORK/reports"` and `mkdir -p "$WORK/reports"`. Then start six subagents at the same time.
+Give each one the trust rules, the Step 1 files, `context.md`, `$HEAD_SHA`, the change type, and its
+intent. Each subagent reviews the change against `context.md`. A subagent can read more of the repo to
+make sure that a finding is true. Before it reports a finding, it makes sure that the repo does not
+already accept the pattern. It also reports conflicts with the context that the diff does not show.
+Each subagent writes its full report to `$WORK/reports/<intent>.md`. It returns only the path, its
 `outcome` line (what will be different, and for whom, after this ships), its blocking findings in full,
 and the count of its other findings by kind. The report has these sections, in this order: `outcome`,
 `## Blocking`, `## Other findings`, `## Unverified`, `## Evidence`. Use the finding format in
@@ -247,19 +249,21 @@ input is an uncommitted document, ask the user to commit it first.
 
 The user can ask for a new review of the same change after new commits.
 
-1. Find the earlier findings. The collector does this in Step 1 and saves them to `$WORK/earlier.md`.
-   For a PR, it looks in the review and comment lists for bodies with `<!-- outcome-review -->`, and
-   reads their reply threads and the conversation comments that link to them with `Re:`. For a branch or
-   document, it reads `$RECORD`. If there are no earlier findings, do a full review.
-2. `$OLD_SHA` is the last reviewed sha: the `commit_id` of the last outcome review, or the
-   `reviewed_sha` line. The digest gives it.
+1. Find the earlier findings. The collector does this in Step 1 and saves them to `$WORK/earlier.md`,
+   with the recorded result of each one. For a PR, it looks in the review and comment lists for bodies
+   with `<!-- outcome-review -->`, and reads their reply threads and the conversation comments that link
+   to them with `Re:`. For a branch or document, it reads `$RECORD`. If there are no earlier findings, do a full review.
+2. The main session sets `$OLD_SHA` itself, not the collector. For a PR, it is the last `commit_id`
+   from `gh api repos/$OWNER/$REPO/pulls/$PR/reviews --paginate` for reviews that contain
+   `<!-- outcome-review -->` and whose `user.login` is `gh api user -q .login`. If `gh api user` fails,
+   ask the user. For a branch or document, it is the last `reviewed_sha` line in `$RECORD`.
 3. Run the gate on the full new head.
 4. A document always gets a full review. For code, do a full review if
    `git merge-base --is-ancestor $OLD_SHA $HEAD_SHA` fails (force-push or rebase),
    or if `git rev-list --merges $OLD_SHA..$HEAD_SHA` is not empty (base merged in). Otherwise, review
    only `git diff $OLD_SHA $HEAD_SHA`, with the full change as context.
 5. Mark each earlier finding as resolved, still open, or no longer relevant. Use the author's
-   replies in `$WORK/earlier.md`.
+   replies and the recorded results in `$WORK/earlier.md`.
 6. Triage as usual. For a PR, post one new review that lists resolved and open findings. Reply on each
    open thread only if the user asks.
 
