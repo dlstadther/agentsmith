@@ -1,3 +1,10 @@
+## [3.2.3](https://github.com/dlstadther/agentsmith/compare/v3.2.2...v3.2.3) (2026-12-28)
+
+
+### Bug Fixes
+
+* **code-reviewer:** keep the outcome-review main session small ([#18](https://github.com/dlstadther/agentsmith/issues/18)) ([90d865d](https://github.com/dlstadther/agentsmith/commit/90d865d9de342684d9f043fc0f191091553b1339))
+
 ## [3.2.2](https://github.com/dlstadther/agentsmith/compare/v3.2.1...v3.2.2) (2026-12-25)
 
 
